@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⌨️ Typing Practice</h1>
+            <p class="subtitle">Improve your typing speed and accuracy</p>
+        </header>
+
+        <!-- Performance Graph -->
+        <section class="performance-section">
+            <h2>Personalized Feedback</h2>
+            <div class="accuracy-key">
+                <span class="key-item"><span class="color-box perfect"></span> 96-100%</span>
+                <span class="key-item"><span class="color-box great"></span> 86-95%</span>
+                <span class="key-item"><span class="color-box good"></span> 76-85%</span>
+                <span class="key-item"><span class="color-box fair"></span> 66-75%</span>
+                <span class="key-item"><span class="color-box poor"></span> 51-65%</span>
+                <span class="key-item"><span class="color-box bad"></span> 0-50%</span>
+            </div>
+            <canvas id="performanceChart"></canvas>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls">
+            <div class="control-group">
+                <label for="textSelect">Select Text:</label>
+                <select id="textSelect">
+                    <option value="1">Easy - Quick Brown Fox</option>
+                    <option value="2" selected>Medium - Proofreading</option>
+                    <option value="3">Hard - JavaScript</option>
+                    <option value="4">Expert PTE Practice</option>
+                </select>
+                <button id="changeTest" class="btn-primary">Change Test</button>
+            </div>
+
+            <div class="control-group">
+                <label for="timerInput">Timer (seconds):</label>
+                <input type="number" id="timerInput" value="60" min="10" max="600">
+                <button id="startBtn" class="btn-primary">Start</button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+            </div>
+
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="highlightToggle" checked>
+                    Enable error highlighting
+                </label>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Time</div>
+                <div class="stat-value" id="timeDisplay">60s</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">WPM</div>
+                <div class="stat-value" id="wpmDisplay">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Accuracy</div>
+                <div class="stat-value" id="accuracyDisplay">100%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Errors</div>
+                <div class="stat-value" id="errorsDisplay">0</div>
+            </div>
+        </section>
+
+        <!-- Typing Area -->
+        <section class="typing-area">
+            <div class="text-container">
+                <h3>Text to Type</h3>
+                <div id="referenceText" class="reference-text"></div>
+            </div>
+
+            <div class="input-container">
+                <h3>Your Typing</h3>
+                <textarea
+                    id="typingInput"
+                    class="typing-input"
+                    placeholder="Click 'Start' and begin typing here..."
+                    disabled
+                ></textarea>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Modal -->
+        <div id="resultsModal" class="modal">
+            <div class="modal-content">
+                <h2>Test Complete! 🎉</h2>
+                <div class="results">
+                    <div class="result-item">
+                        <span class="result-label">Words Per Minute:</span>
+                        <span class="result-value" id="finalWpm">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Accuracy:</span>
+                        <span class="result-value" id="finalAccuracy">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Errors:</span>
+                        <span class="result-value" id="finalErrors">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Characters Typed:</span>
+                        <span class="result-value" id="finalChars">0</span>
+                    </div>
+                </div>
+                <button id="closeModal" class="btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
